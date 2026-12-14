@@ -90,6 +90,10 @@ class BrickApp : Application {
      */
     void handle_system_battery_state () {
         switch (power_monitor.system_battery_state) {
+        case BatteryState.OK:
+           // Appease the compiler and define handles for all enume states
+           // Everthing is okay, proceed
+           break;
         case BatteryState.NOT_PRESENT:
             warning ("Battery not present");
             break;
@@ -264,6 +268,11 @@ class BrickApp : Application {
      */
     async void handle_connection_system_battery_state (OutputStream out_stream) throws Error {
         switch (power_monitor.system_battery_state) {
+            case BatteryState.OK:
+                break;
+            case BatteryState.NOT_PRESENT:
+                yield write_line_async (out_stream, "MSG WARN Battery not present");
+                break;
             case BatteryState.LOW_VOLT:
                 yield write_line_async (out_stream, "MSG WARN Battery is getting low");
                 break;
